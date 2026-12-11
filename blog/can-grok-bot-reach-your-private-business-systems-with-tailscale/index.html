@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y99FEH4XK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7Y99FEH4XK');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can Grok Bot Reach Your Private Business Systems With Tailscale? | Spark Media</title>
+  <meta name="description" content="Grok Bot computers run in the cloud, so they cannot see your office network by default. Here is how a company tailnet, the December updates and a few safe settings let your Bots reach internal tools.">
+  <link rel="canonical" href="https://sparkmedia.ai/blog/can-grok-bot-reach-your-private-business-systems-with-tailscale/">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spark Media">
+  <meta property="og:title" content="Can Grok Bot Reach Your Private Business Systems With Tailscale? | Spark Media">
+  <meta property="og:description" content="Grok Bot computers run in the cloud, so they cannot see your office network by default. Here is how a company tailnet, the December updates and a few safe settings let your Bots reach internal tools.">
+  <meta property="og:url" content="https://sparkmedia.ai/blog/can-grok-bot-reach-your-private-business-systems-with-tailscale/">
+  <meta property="og:image" content="https://sparkmedia.ai/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="/assets/logo/favicon-32x32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css?v=4">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-11">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Can Grok Bot Reach Your Private Business Systems With Tailscale?", "description": "Grok Bot computers run in the cloud, so they cannot see your office network by default. Here is how a company tailnet, the December updates and a few safe settings let your Bots reach internal tools.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "David McCormick"}, "publisher": {"@type": "Organization", "name": "Spark Media", "logo": {"@type": "ImageObject", "url": "https://sparkmedia.ai/assets/logo/sparkmedia-logo.png"}}, "mainEntityOfPage": "https://sparkmedia.ai/blog/can-grok-bot-reach-your-private-business-systems-with-tailscale/", "image": "https://sparkmedia.ai/assets/images/site/abs-network.jpg"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Grok Bot see my office network without any setup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grok Bot computers run in the cloud and reach the internet through shared static egress IP addresses, so anything that only lives on your private network stays out of reach until you connect it, for example with Tailscale."}}, {"@type": "Question", "name": "Do I need Enterprise to connect Grok Bot to Tailscale?", "acceptedAnswer": {"@type": "Answer", "text": "No. Connecting a company tailnet is part of Grok Bot team setup. Your Tailscale plan must support custom node attributes and allow the Grok Bot Tailscale app. Installing a different networking client on every team computer through Team Setup Scripts is Enterprise only."}}, {"@type": "Question", "name": "Does each employee share one Tailscale login for the Bot?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each member signs their own Grok Bot device in with their own Tailscale login, so the Bot gets that member's access and nothing more. Each member has one Grok Bot device per tailnet."}}, {"@type": "Question", "name": "Can I limit what Grok Bot devices reach on my tailnet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each Grok Bot device carries the custom node attribute custom:grokbot, so your tailnet policy can restrict it to the hosts and ports you choose. You can also revoke a device from your Tailscale admin console at any time."}}, {"@type": "Question", "name": "Should I use short names or full names for tailnet hosts?", "acceptedAnswer": {"@type": "Answer", "text": "The Grok Bot docs say to use the full MagicDNS name, such as nas.tail1234.ts.net. The December 9, 2026 update (Grok Bot 1.10.0) says the Bot's computer now also reaches short names and 100.x addresses, so try the short name and fall back to the full name if it fails."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" data-header><div class="wrap header-inner"><a class="brand" href="/" aria-label="Spark Media home"><img src="/assets/logo/sparkmedia-logo-light.png" alt="Spark Media" width="600" height="159"></a><nav class="nav" aria-label="Primary"><ul class="nav-list"><li class="nav-item" data-dropdown><button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-services">Services<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dropdown" id="dd-services"><a href="/services/websites-branding/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M7 13h6M7 16h10"/></svg></span><strong>Websites &amp; Branding</strong><small>Positioning, websites and landing pages</small></a><a href="/services/ai-agents-automation/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M12.5 8.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><strong>AI Agents &amp; Automation</strong><small>Voice, messaging and workflow automation</small></a><a href="/services/paid-media/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>Paid Media</strong><small>Google and Meta campaigns, tracked end to end</small></a><a href="/services/content-creative/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/><path d="M8 9.5v5l4-2.5z"/></svg></span><strong>Content &amp; Creative</strong><small>Campaign creative, short-form video and UGC</small></a><a href="/services/crm-sales-enablement/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><strong>CRM &amp; Sales Enablement</strong><small>Pipelines, routing and follow-up</small></a><a href="/services/ai-consulting-integration/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3.5 3.5 0 0 1 3.5 3.5v4M14 17.5h-4A3.5 3.5 0 0 1 6.5 14v-4"/></svg></span><strong>AI Consulting &amp; Integration</strong><small>Connect your software and find useful AI</small></a><a class="d-all" href="/services/">View all services</a></div></li><li class="nav-item" data-dropdown><button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-solutions">Solutions<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dropdown" id="dd-solutions"><a href="/solutions/connect-your-systems/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></span><strong>Connect Your Systems</strong><small>Get your software sharing the right information</small></a><a href="/solutions/capture-convert-leads/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></span><strong>Capture &amp; Convert Leads</strong><small>Turn inquiries into real conversations</small></a><a href="/solutions/never-miss-an-opportunity/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.5l1.3 4.2-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4.2 1.3v2.5a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><strong>Never Miss an Opportunity</strong><small>A dependable first response, day or night</small></a><a href="/solutions/reactivate-your-database/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><strong>Reactivate Your Database</strong><small>Reconnect with past inquiries</small></a><a class="d-all" href="/solutions/">View all solutions</a></div></li><li class="nav-item" data-dropdown><button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-industries">Industries<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dropdown" id="dd-industries"><a href="/industries/#hospitality"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span><strong>Hospitality &amp; venues</strong><small>Inquiries, tours and bookings</small></a><a href="/industries/#b2b"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3.5 3.5 0 0 1 3.5 3.5v4M14 17.5h-4A3.5 3.5 0 0 1 6.5 14v-4"/></svg></span><strong>B2B &amp; industrial</strong><small>Longer buying cycles, clear handoffs</small></a><a href="/industries/#healthcare"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span><strong>Healthcare &amp; wellness</strong><small>Clear next steps for patients</small></a><a href="/industries/home-services/"><span class="d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.5l1.3 4.2-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4.2 1.3v2.5a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><strong>Home services</strong><small>Emergency Google calls to your phone</small></a><a class="d-all" href="/industries/">View all industries</a></div></li><li class="nav-item"><a class="nav-link" href="/about/">About</a></li><li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li></ul></nav><a class="btn btn-dark btn-sm header-cta" href="/contact/">Let’s Talk</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><details><summary>Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><a href="/services/">Overview</a><a href="/services/websites-branding/">Websites &amp; Branding</a><a href="/services/ai-agents-automation/">AI Agents &amp; Automation</a><a href="/services/paid-media/">Paid Media</a><a href="/services/content-creative/">Content &amp; Creative</a><a href="/services/crm-sales-enablement/">CRM &amp; Sales Enablement</a><a href="/services/ai-consulting-integration/">AI Consulting &amp; Integration</a></details><details><summary>Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><a href="/solutions/">Overview</a><a href="/solutions/connect-your-systems/">Connect Your Systems</a><a href="/solutions/capture-convert-leads/">Capture &amp; Convert Leads</a><a href="/solutions/never-miss-an-opportunity/">Never Miss an Opportunity</a><a href="/solutions/reactivate-your-database/">Reactivate Your Database</a></details><details><summary>Industries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><a href="/industries/">Overview</a><a href="/industries/#hospitality">Hospitality &amp; venues</a><a href="/industries/#b2b">B2B &amp; industrial</a><a href="/industries/#healthcare">Healthcare &amp; wellness</a><a href="/industries/home-services/">Home services</a></details><a href="/about/">About</a><a href="/contact/">Contact</a><a class="btn btn-primary" href="/contact/">Let’s Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap post-wrap">
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog/">Insights</a></li><li aria-current="page">Grok Bot</li></ol>
+        <p class="eyebrow">Grok Bot</p>
+        <h1>Can Grok Bot Reach Your Private Business Systems With Tailscale?</h1>
+        <p class="post-meta"><time datetime="2026-12-11">December 11, 2026</time> · By David McCormick · 7 min read</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap post-wrap">
+        <div class="post-cover"><img src="/assets/images/site/abs-network.jpg" width="1536" height="1024" alt="Abstract network of connected nodes representing a private company network" fetchpriority="high" decoding="async"></div>
+        <article class="post-body">
+<p><strong>Yes. Grok Bot computers run in the cloud, so they cannot see your office network on their own, but a team admin can connect your company tailnet with Tailscale and let each member's Bots reach internal hosts through that member's own Tailscale access.</strong> Nothing gets installed on the Bot computers, your internal tools stay off the public internet, and your own Tailscale rules decide what the Bots can reach.</p>
+<h2>Why can't Grok Bot reach your internal systems by default?</h2>
+<p><strong>Because a Bot's computer is a cloud machine, not a device on your network.</strong> According to the Grok Bot guide <a href="https://docs.grok.com/grok-bot/private-networks" rel="noopener">Connect to private networks</a>, Bot computers reach the internet through shared static egress IP addresses. Anything that only answers inside your network, such as a file server, a self-hosted code server, an internal dashboard or a database, is invisible to them.</p>
+<p>Most small businesses run into this the first time they ask a Bot to pull a report from an internal tool, check a staging site, or read from a server that was never meant to be public. The fix is not to open those systems to the internet. It is to give the Bot a controlled way in.</p>
+<h2>What are the ways to connect Grok Bot to a private network?</h2>
+<p><strong>There are three, and Tailscale is the recommended one for most teams.</strong> The docs list:</p>
+<ul>
+<li><strong>Connect Tailscale:</strong> connect your company tailnet once, and each member's Bots reach it through their own Grok Bot device. Nothing is installed on team computers.</li>
+<li><strong>Route traffic through a desktop:</strong> in the Grok Bot desktop app, Settings, Computer, Route traffic through this computer makes sites see that device's IP address. This helps with a site that only allows your office IP, but it does not open your private network to the Bot.</li>
+<li><strong>Install a networking client with Team Setup:</strong> for Enterprise teams that use another client, such as Cloudflare Tunnel, installed on every hosted computer from one admin-managed manifest.</li>
+</ul>
+<p>If your team does not use any of these today, Tailscale is usually the simplest to add, because it works from each person's own login instead of a shared office gateway.</p>
+<h2>How do you connect your company tailnet to Grok Bot?</h2>
+<p><strong>A team admin turns it on once, then each member connects their own device.</strong> Before you start, check two things on the Tailscale side: your plan must support custom node attributes, and your tailnet must allow the Grok Bot Tailscale app. Company sign-in fails without both.</p>
+<p>As a team admin, the docs describe these steps:</p>
+<ol>
+<li>Open Integrations in the dashboard and select Manage on Tailscale.</li>
+<li>Under Grok Bot, turn on the On switch.</li>
+<li>In Enable Tailscale, select Sign in to Tailscale and finish signing in on the new tab, picking your company tailnet if you belong to several.</li>
+<li>Check Members' Grok Bot devices may join this tailnet, then select Enable.</li>
+<li>Turn on Bot computers can reach for the tailnet. It stays off until an admin turns it on.</li>
+</ol>
+<p>Each member then adds Tailscale from Connect apps and connects their device under the company tailnet. If your tailnet uses device approval, a tailnet admin approves the new device on the Machines page. Plan for one Grok Bot device per member if you use device limits.</p>
+<h2>What changed for Tailscale in the December Grok Bot updates?</h2>
+<p><strong>The last two releases made private network access easier to manage and easier to use.</strong> According to the <a href="https://grok.com/product/bot/changelog" rel="noopener">Grok Bot changelog</a>:</p>
+<ul>
+<li><strong>Grok Bot 1.10.0 (December 9):</strong> the Tailscale page lists Accounts, one row for each tailnet you can use, and the Bot's computer reaches short names and 100.x addresses on your tailnet. Names that only your tailnet's nameservers or search domains know now open too.</li>
+<li><strong>Grok Bot 1.9.0 (December 8):</strong> Settings, Computer, Trusted CA certificates lets you add and remove the certificate authorities that the Bot's computer and your connectors trust. That matters if your internal sites use certificates from your own certificate authority.</li>
+<li><strong>Earlier releases:</strong> Make default on a connected Tailscale account sets which tailnet short names use, and your personal tailnet works in your own chats but not in group chats.</li>
+</ul>
+<p>One practical note: the docs page still says to use the full MagicDNS name, such as nas.tail1234.ts.net, while the 1.10.0 notes say short names now work. If a short name fails, use the full name.</p>
+<h2>How do you keep a Bot's private network access safe?</h2>
+<p><strong>Treat each Grok Bot device like a new laptop joining your network, and give it only what it needs.</strong> The setup already gives you good handles:</p>
+<ul>
+<li><strong>Per-person access:</strong> each member signs in with their own Tailscale login, so a Bot never gets more access than the person it works for.</li>
+<li><strong>Easy to find:</strong> Grok Bot devices appear under each member's name with a name that starts with grokbot-team-.</li>
+<li><strong>Easy to restrict:</strong> each device carries the custom node attribute custom:grokbot, so your tailnet policy can limit Bots to specific hosts and ports.</li>
+<li><strong>Easy to cut off:</strong> you can revoke a device from your Tailscale admin console at any time, and turning off the On switch signs out every member's Grok Bot device.</li>
+<li><strong>Network rules still apply:</strong> on Enterprise, Network Controls is a separate layer. Private network reach does not replace your destination allowlist.</li>
+</ul>
+<p>A good starting policy is to allow Bots only to the read-only systems they need for reports, then add write access to one system at a time once you trust the workflow.</p>
+<h2>How does Spark Media set up private network access for businesses?</h2>
+<p><strong>We start with the job the Bot needs to do, then open the smallest path that makes it possible.</strong> Most of the tools a small business runs, such as GoHighLevel, ad platforms and the website, are cloud apps the Bot reaches through connectors. Tailscale comes in when something important lives inside your walls. In practice that looks like:</p>
+<ul>
+<li><strong>Front door intake:</strong> letting the Bot check an internal scheduling or job system so it can answer new inquiries with real availability.</li>
+<li><strong>Lead reactivation and follow-up:</strong> reading from an in-house database or older CRM next to GoHighLevel, so quiet leads are not lost in a system nobody checks.</li>
+<li><strong>Ads and site:</strong> reviewing a staging site or internal reporting tool before changes go live.</li>
+</ul>
+<p>The setup work is mostly decisions: which hosts the Bots may reach, whose access each Bot uses, and which actions still need a person to confirm. If you want help mapping that out for your business, you can <a href="/book.html">book a consultation with our team</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can Grok Bot see my office network without any setup?</h3>
+<p>No. Grok Bot computers run in the cloud and reach the internet through shared static egress IP addresses, so anything that only lives on your private network stays out of reach until you connect it, for example with Tailscale.</p>
+<h3>Do I need Enterprise to connect Grok Bot to Tailscale?</h3>
+<p>No. Connecting a company tailnet is part of Grok Bot team setup. Your Tailscale plan must support custom node attributes and allow the Grok Bot Tailscale app. Installing a different networking client on every team computer through Team Setup Scripts is Enterprise only.</p>
+<h3>Does each employee share one Tailscale login for the Bot?</h3>
+<p>No. Each member signs their own Grok Bot device in with their own Tailscale login, so the Bot gets that member's access and nothing more. Each member has one Grok Bot device per tailnet.</p>
+<h3>Can I limit what Grok Bot devices reach on my tailnet?</h3>
+<p>Yes. Each Grok Bot device carries the custom node attribute custom:grokbot, so your tailnet policy can restrict it to the hosts and ports you choose. You can also revoke a device from your Tailscale admin console at any time.</p>
+<h3>Should I use short names or full names for tailnet hosts?</h3>
+<p>The Grok Bot docs say to use the full MagicDNS name, such as nas.tail1234.ts.net. The December 9, 2026 update (Grok Bot 1.10.0) says the Bot's computer now also reaches short names and 100.x addresses, so try the short name and fall back to the full name if it fails.</p>
+
+</article>
+                        <h2 class="related-title" style="margin-top:56px">More insights</h2>
+        <div class="mini-cards" style="grid-template-columns:1fr"><a class="mini-card" href="/blog/how-should-you-set-grok-bot-tool-permissions-for-your-business/"><img src="/assets/images/site/abs-blocks.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async"><span><strong>How Should You Set Grok Bot Tool Permissions for Your Business?</strong><small>November 20, 2026 · 7 min read</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="mini-card" href="/blog/how-should-a-team-grok-bot-sign-in-to-your-business-apps/"><img src="/assets/images/site/svc-integration.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async"><span><strong>How Should a Team Grok Bot Sign In to Your Business Apps?</strong><small>November 16, 2026 · 7 min read</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="closing reveal">
+          <img class="closing-bg" src="/assets/images/site/abs-network.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <div class="closing-inner">
+            <h2>Ready to put this to work?</h2>
+            <p>Tell us where your customer journey breaks down. We’ll help you find a practical way to connect the pieces.</p>
+            <div class="btn-row"><a class="btn btn-primary" href="/contact/">Start a Conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <section class="footer-cta" aria-labelledby="footer-cta-h">
+    <div class="wrap">
+      <div>
+        <h2 id="footer-cta-h">Good marketing should connect to what happens next.</h2>
+        <p>Tell us where your customer journey breaks down. We’ll help you find a practical way to connect the pieces.</p>
+      </div>
+      <div class="btn-row"><a class="btn btn-light" href="/contact/">Start a Conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" aria-label="Spark Media home"><img src="/assets/logo/sparkmedia-logo-white.png" alt="Spark Media" width="600" height="159" loading="lazy"></a>
+        <p>Spark Media combines marketing, creative, AI and business systems to help companies attract customers, respond faster and work smarter.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h3>Services</h3><ul><li><a href="/services/">All services</a></li><li><a href="/services/websites-branding/">Websites &amp; Branding</a></li><li><a href="/services/ai-agents-automation/">AI Agents &amp; Automation</a></li><li><a href="/services/paid-media/">Paid Media</a></li><li><a href="/services/content-creative/">Content &amp; Creative</a></li><li><a href="/services/crm-sales-enablement/">CRM &amp; Sales Enablement</a></li><li><a href="/services/ai-consulting-integration/">AI Consulting &amp; Integration</a></li><li><a href="/grok-bot-setup/">Grok Bot Setup</a></li></ul></div>
+        <div class="footer-col"><h3>Solutions</h3><ul><li><a href="/solutions/">All solutions</a></li><li><a href="/solutions/connect-your-systems/">Connect Your Systems</a></li><li><a href="/solutions/capture-convert-leads/">Capture &amp; Convert Leads</a></li><li><a href="/solutions/never-miss-an-opportunity/">Never Miss an Opportunity</a></li><li><a href="/solutions/reactivate-your-database/">Reactivate Your Database</a></li></ul></div>
+        <div class="footer-col"><h3>Company</h3><ul>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/industries/home-services/">Home services</a></li>
+          <li><a href="/pricing.html">Home services pricing</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Insights</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/book.html">Book a conversation</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div>
+        <p>SparkMedia.ai is a DBA of McCormick Solutions, LLC</p>
+        <p><a href="tel:+17027475589">(702) 747-5589</a></p>
+      </div>
+      <div class="row">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <span>© <span data-year>2026</span> SparkMedia.ai. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script src="/js/site.js?v=4" defer></script>
+</body>
+</html>
