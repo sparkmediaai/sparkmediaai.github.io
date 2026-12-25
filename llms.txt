@@ -1,0 +1,43 @@
+# Spark Media
+
+> Spark Media is a Las Vegas, NV digital marketing, web design, and AI automation agency serving local home-service contractors and growing businesses.
+
+Spark Media helps companies attract customers, respond faster, and connect the software they already use. The pages below are the canonical URLs for core services, local contractor guides, solutions, and company information.
+
+## Core Services
+
+- [Grok Bot Setup](https://sparkmedia.ai/grok-bot-setup/): Done-for-you Grok Bot setup for Las Vegas small businesses, including email, calendar, CRM, and Slack connections, approval rules, routines, training, and monthly upkeep.
+- [AI Consulting & Systems Integration](https://sparkmedia.ai/services/ai-consulting-integration/): Practical AI consulting and software integration for Las Vegas businesses: connect CRM, calendar, and billing tools, automate manual steps, and set up AI assistants.
+- [AI Agents & Automation](https://sparkmedia.ai/services/ai-agents-automation/): Practical AI voice, messaging, and workflow automation that helps a business respond faster and reduce manual work.
+- [Paid Media](https://sparkmedia.ai/services/paid-media/): Paid media strategy and management connected to landing pages, lead response, and conversion tracking.
+- [Websites & Branding](https://sparkmedia.ai/services/websites-branding/): Brand positioning, website design, and landing pages that connect a clear story to a next step.
+- [CRM & Sales Enablement](https://sparkmedia.ai/services/crm-sales-enablement/): CRM, pipeline, and follow-up systems that help a team organize leads, book conversations, and understand the sales journey.
+- [Content & Creative](https://sparkmedia.ai/services/content-creative/): Campaign creative, content, and UGC strategy that keep a message clear, credible, and useful across channels.
+
+## Local Contractor Guides & Trade Marketing
+
+- [Google Ads for Contractors in Las Vegas](https://sparkmedia.ai/google-ads-for-contractors-las-vegas/): Guide to Google Ads for Las Vegas contractors, covering Search versus Local Services Ads, service-area targeting, call tracking, seasonality, and what to measure.
+- [Home Services](https://sparkmedia.ai/industries/home-services/): Call-only Google Ads for plumbers, HVAC, electricians, locksmiths, and garage door companies, plus search campaigns for roofing, tree removal, and window cleaning.
+- [Plumber](https://sparkmedia.ai/plumber-marketing.html): Emergency plumber marketing in Las Vegas focused on high-intent Google searches and inbound calls.
+- [HVAC](https://sparkmedia.ai/hvac-marketing.html): HVAC marketing in Las Vegas focused on urgent searches such as AC not cooling and inbound calls.
+- [Electrician](https://sparkmedia.ai/electrician-marketing.html): Emergency electrician marketing in Las Vegas focused on high-intent Google searches and inbound calls.
+- [Locksmith](https://sparkmedia.ai/locksmith-marketing.html): Locksmith marketing in Las Vegas focused on near-me searches and inbound calls.
+- [Garage Door](https://sparkmedia.ai/garage-door-marketing.html): Garage door marketing in Las Vegas focused on urgent repair searches and inbound calls.
+- [Roofer](https://sparkmedia.ai/roofer-marketing.html): Roofing marketing in Las Vegas for contractors who need to show up when local customers are ready to hire.
+- [Tree Removal](https://sparkmedia.ai/tree-removal-marketing.html): Tree removal marketing in Las Vegas for companies that need to appear when local customers are ready to hire.
+- [Window Cleaners](https://sparkmedia.ai/window-cleaners.html): Marketing for window cleaning businesses that want to show up for near-me searches and turn those visits into booked jobs.
+
+## Solutions
+
+- [Connect Your Systems](https://sparkmedia.ai/solutions/connect-your-systems/): Bring CRM, website, scheduling, marketing, and industry software into a more useful workflow.
+- [Capture & Convert Leads](https://sparkmedia.ai/solutions/capture-convert-leads/): Connect campaigns, pages, CRM, and follow-up so more inquiries become useful sales conversations.
+- [Never Miss an Opportunity](https://sparkmedia.ai/solutions/never-miss-an-opportunity/): AI-assisted calls, messages, and lead routing that help a business respond when customers are ready to talk.
+- [Reactivate Your Database](https://sparkmedia.ai/solutions/reactivate-your-database/): Reconnect with past inquiries using relevant outreach, organized conversations, and clear next steps.
+
+## Insights & Company
+
+- [Insights / Blog](https://sparkmedia.ai/blog/): Notes on marketing, AI automation, and connected business systems from Spark Media.
+- [About](https://sparkmedia.ai/about/): Meet Spark Media, a Las Vegas marketing and AI implementation partner connecting creative strategy, customer acquisition, and business systems.
+- [Contact](https://sparkmedia.ai/contact/): Talk with Spark Media about website design, advertising, AI automation, CRM, and connecting business software.
+- [Audit](https://sparkmedia.ai/audit.html): Book a short strategy call to see whether call-only Google Ads for emergency home service trades are a fit.
+- [Book a Call](https://sparkmedia.ai/book.html): Book a conversation about a website, advertising, AI automation, CRM, or systems integration project.
