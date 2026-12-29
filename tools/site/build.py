@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build the Spark Media marketing site into static HTML (GitHub Pages, no build step on the server).
+"""STALE generator for the Spark Media marketing site.
 
-    python3 tools/site/build.py
+Do not run this script to regenerate the committed site, and do not commit its
+output. The live HTML, sitemap.xml, JSON-LD, footer links, and lastmod dates
+have moved on from this generator. A rerun would drop about half the sitemap
+URLs, strip JSON-LD from many pages, remove the Grok Bot Setup footer link,
+and reset lastmod values to 2026-09-26.
 
-Edit copy here or in tools/site/content.py, run the script, and commit the generated HTML.
-Legal page bodies are kept verbatim in tools/site/legal/*.html.
+Edit the committed HTML directly. Legal page bodies live in tools/site/legal/*.html.
 """
 import html
 import json
@@ -147,7 +150,7 @@ def footer():
 </footer>"""
 
 
-def page(path, title, desc, body, current=None, canonical=None, extra_head="", jsonld=None, noindex=False, dark_header=False):
+def page(path, title, desc, body, current=None, canonical=None, extra_head="", jsonld=None, noindex=False, dark_header=False, og_type="website"):
     canonical = canonical or (SITE + path)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, separators=(",", ":"))}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
@@ -169,7 +172,7 @@ def page(path, title, desc, body, current=None, canonical=None, extra_head="", j
   <meta name="description" content="{e(desc)}">
   <link rel="canonical" href="{canonical}">
   {robots}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{e(og_type)}">
   <meta property="og:site_name" content="{BRAND}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
@@ -1090,7 +1093,7 @@ def build_blog():
       </div>
     </section>
 {closing("Ready to put this to work?", "Tell us where your customer journey breaks down. We’ll help you find a practical way to connect the pieces.", "Start a Conversation")}"""
-        write(p_["path"].lstrip("/"), page(p_["path"], f'{p_["title"]} | Spark Media', p_["excerpt"], body, extra_head='<meta property="og:type" content="article">'))
+        write(p_["path"].lstrip("/"), page(p_["path"], f'{p_["title"]} | Spark Media', p_["excerpt"], body, og_type="article"))
 
 
 def build_redirects():
