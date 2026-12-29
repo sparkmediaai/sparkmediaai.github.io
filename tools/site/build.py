@@ -126,7 +126,7 @@ def footer():
           <li><a href="/industries/home-services/">Home services</a></li>
           <li><a href="/pricing.html">Home services pricing</a></li>
           <li><a href="/about/">About</a></li>
-          <li><a href="/blog.html">Insights</a></li>
+          <li><a href="/blog/">Insights</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/book.html">Book a conversation</a></li>
         </ul></div>
@@ -916,8 +916,9 @@ def build_trades():
       </div>
     </section>
 {closing("See if Google Search is a fit for your business.", "A 15–20 minute strategy call about your trade, your service area and how you handle calls.", "Book a strategy call", "/audit.html")}"""
-        desc = t["lede"] if len(t["lede"]) < 170 else t["lede"][:157].rsplit(" ", 1)[0] + "…"
-        write(t["path"].lstrip("/"), page(t["path"], f'{t["name"]} Marketing | Spark Media', desc, body, current="industries"))
+        desc = t.get("meta_description") or (t["lede"] if len(t["lede"]) < 170 else t["lede"][:157].rsplit(" ", 1)[0] + "…")
+        title = t.get("seo_title") or f'{t["name"]} Marketing | Spark Media'
+        write(t["path"].lstrip("/"), page(t["path"], title, desc, body, current="industries"))
 
 
 def build_pricing():
@@ -1038,18 +1039,32 @@ def build_social():
 
 
 def build_blog():
-    cards = "".join(
-        f"""<a class="card card-media reveal" href="{p_["path"]}"><div class="card-img"><div class="card-img-clip">{img_tag(p_["img"], p_["alt"])}</div></div><div class="card-body"><span class="pill">{e(p_["category"])}</span><h3>{e(p_["title"])}</h3><p>{e(p_["excerpt"])}</p><span class="post-meta">{e(p_["date"])} · {e(p_["read"])}</span><span class="link-arrow">Read article {arrow()}</span></div></a>"""
-        for p_ in POSTS
-    )
-    body = f"""{page_hero("Insights", "Notes on marketing, AI and connected systems.", "Practical thinking on automation, advertising and the customer journey.", [("Home", "/"), ("Insights", None)], media={"img": "abs-waves.jpg", "alt": "", "abstract": True})}
-    <section class="section">
-      <div class="wrap">
-        <div class="grid grid-2 reveal-group">{cards}</div>
-      </div>
-    </section>
-{closing("Want to talk it through?", "Tell us what you’re trying to improve and we’ll share what we’d try first.", "Start a Conversation")}"""
-    write("blog.html", page("/blog.html", "Insights | Spark Media", "Notes on marketing, AI automation and connected business systems from Spark Media.", body, current=None))
+    # /blog/ is the canonical insights index. Keep blog.html as the noindex redirect stub.
+    write("blog.html", """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y99FEH4XK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7Y99FEH4XK');
+  </script>
+  <title>Insights | Spark Media</title>
+  <meta name="description" content="Notes on marketing, AI automation and connected business systems from Spark Media.">
+  <link rel="canonical" href="https://sparkmedia.ai/blog/">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=/blog/">
+  <script>location.replace('/blog/');</script>
+</head>
+<body>
+  <p>This page has moved to <a href="/blog/">https://sparkmedia.ai/blog/</a>.</p>
+</body>
+</html>
+""")
 
     for p_ in POSTS:
         with open(os.path.join(os.path.dirname(__file__), "posts", p_["slug"] + ".html")) as f:
@@ -1058,7 +1073,7 @@ def build_blog():
         more = "".join(f'<a class="mini-card" href="{x["path"]}">{img_tag(x["img"], "")}<span><strong>{e(x["title"])}</strong><small>{e(x["date"])} · {e(x["read"])}</small></span>{arrow()}</a>' for x in others)
         body = f"""    <section class="post-hero">
       <div class="wrap post-wrap">
-        {crumbs([("Home", "/"), ("Insights", "/blog.html"), (p_["category"], None)])}
+        {crumbs([("Home", "/"), ("Insights", "/blog/"), (p_["category"], None)])}
         <p class="eyebrow">{e(p_["category"])}</p>
         <h1>{e(p_["title"])}</h1>
         <p class="post-meta">{e(p_["date"])} · {e(p_["read"])}</p>
@@ -1109,7 +1124,7 @@ def build_redirects():
 def build_sitemap():
     paths = ["/", "/services/"] + [s["href"] for s in SERVICES] + ["/solutions/"] + [s["href"] for s in SOLUTIONS] + [
         "/industries/", "/industries/home-services/", "/pricing.html", "/audit.html"] + [t["path"] for t in TRADES] + [
-        "/about/", "/contact/", "/book.html", "/social/", "/blog.html"] + [p_["path"] for p_ in POSTS] + ["/privacy.html", "/terms.html"]
+        "/about/", "/contact/", "/book.html", "/social/", "/blog/"] + [p_["path"] for p_ in POSTS] + ["/privacy.html", "/terms.html"]
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-09-26</lastmod></url>" for p in paths)
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
